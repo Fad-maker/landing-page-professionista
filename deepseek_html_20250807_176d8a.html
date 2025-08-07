@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marco Rossi | Professionista in Sviluppo Web</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* VARIABILI E RESET */
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --shadow: 0 5px 15px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f9f9f9;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--secondary);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--secondary);
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            background: #2980b9;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, #1a2530 100%);
+            color: white;
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: var(--transition);
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* HERO SECTION */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.9)), url('https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?ixlib=rb-4.0.3') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding-top: 80px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        /* ABOUT SECTION */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .about-img {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .about-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition);
+        }
+        
+        .about-img:hover img {
+            transform: scale(1.03);
+        }
+        
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .about-text p {
+            margin-bottom: 15px;
+        }
+        
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .stat-box {
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .stat-box:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-box i {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+        
+        .stat-box .number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+        }
+        
+        .stat-box .label {
+            font-size: 1rem;
+            color: #7f8c8d;
+        }
+        
+        /* SERVICES SECTION */
+        .services {
+            background-color: #f0f5f9;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            background: var(--secondary);
+            z-index: -1;
+            transition: var(--transition);
+            opacity: 0.9;
+        }
+        
+        .service-card:hover::before {
+            height: 100%;
+        }
+        
+        .service-card i {
+            font-size: 3.5rem;
+            color: var(--secondary);
+            margin-bottom: 25px;
+            transition: var(--transition);
+        }
+        
+        .service-card:hover i {
+            color: white;
+        }
+        
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            transition: var(--transition);
+        }
+        
+        .service-card:hover h3 {
+            color: white;
+        }
+        
+        .service-card p {
+            color: #7f8c8d;
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+        
+        .service-card:hover p {
+            color: white;
+        }
+        
+        .service-card .price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 20px 0;
+            transition: var(--transition);
+        }
+        
+        .service-card:hover .price {
+            color: white;
+        }
+        
+        /* TESTIMONIALS SECTION */
+        .testimonials-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .testimonial {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            margin: 20px;
+        }
+        
+        .testimonial img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            border: 3px solid var(--secondary);
+        }
+        
+        .testimonial p {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #555;
+        }
+        
+        .testimonial .name {
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .testimonial .company {
+            color: var(--secondary);
+            font-size: 0.9rem;
+        }
+        
+        .stars {
+            color: #f1c40f;
+            margin: 15px 0;
+            font-size: 1.2rem;
+        }
+        
+        /* CONTACT SECTION */
+        .contact {
+            background: linear-gradient(135deg, var(--primary) 0%, #1a2530 100%);
+            color: white;
+        }
+        
+        .contact .section-title h2 {
+            color: white;
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        
+        .contact-info {
+            padding-right: 30px;
+        }
+        
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+        }
+        
+        .contact-item {
+            display: flex;
+            margin-bottom: 25px;
+            align-items: flex-start;
+        }
+        
+        .contact-item i {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-right: 15px;
+            min-width: 30px;
+        }
+        
+        .contact-text h4 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .contact-text p, .contact-text a {
+            color: #ecf0f1;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .contact-text a:hover {
+            color: var(--secondary);
+        }
+        
+        .contact-form .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .contact-form input,
+        .contact-form textarea,
+        .contact-form select {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+        }
+        
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .contact-form textarea {
+            height: 150px;
+            resize: none;
+        }
+        
+        .contact-form .btn {
+            width: 100%;
+            background: var(--secondary);
+        }
+        
+        .contact-form .btn:hover {
+            background: #2980b9;
+        }
+        
+        /* FOOTER */
+        footer {
+            background: #1a2530;
+            color: #ecf0f1;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-col h3 {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--secondary);
+        }
+        
+        .footer-col p {
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background: var(--secondary);
+            transform: translateY(-5px);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-links a i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #95a5a6;
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 992px) {
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-img {
+                max-width: 500px;
+                margin: 0 auto;
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: var(--primary);
+                flex-direction: column;
+                padding: 20px 0;
+                box-shadow: var(--shadow);
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 10px 0;
+                text-align: center;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* ANIMATIONS */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fadeInUp {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        .delay-1 {
+            animation-delay: 0.2s;
+        }
+        
+        .delay-2 {
+            animation-delay: 0.4s;
+        }
+        
+        .delay-3 {
+            animation-delay: 0.6s;
+        }
+        
+        .delay-4 {
+            animation-delay: 0.8s;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">Marco<span>Rossi</span></div>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul>
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#about">Chi Sono</a></li>
+                    <li><a href="#services">Servizi</a></li>
+                    <li><a href="#testimonials">Recensioni</a></li>
+                    <li><a href="#contact">Contatti</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <h1 class="fadeInUp">Trasformo le tue idee in realtà digitali</h1>
+            <p class="fadeInUp delay-1">Sviluppatore web e consulente digitale con una passione per creare soluzioni innovative e su misura per ogni cliente</p>
+            <div class="hero-btns">
+                <a href="#services" class="btn fadeInUp delay-2">Scopri i miei servizi</a>
+                <a href="#contact" class="btn btn-outline fadeInUp delay-3">Richiedi un preventivo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>Chi Sono</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-img fadeInUp">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80" alt="Marco Rossi">
+                </div>
+                <div class="about-text fadeInUp delay-1">
+                    <h3>Sviluppatore Web & Consulente Digitale</h3>
+                    <p>Ciao, sono Marco! Sono un professionista appassionato di tecnologia e sviluppo web con 2 anni di esperienza nel settore.</p>
+                    <p>La mia missione è aiutare piccole imprese e professionisti a creare una presenza online efficace che rappresenti al meglio la loro attività e attiri nuovi clienti.</p>
+                    <p>Credo in un approccio personalizzato: ogni progetto è unico e merita soluzioni su misura. Collaborando direttamente con te, posso tradurre la tua visione in una realtà digitale di successo.</p>
+                    
+                    <div class="about-stats">
+                        <div class="stat-box fadeInUp delay-2">
+                            <i class="fas fa-project-diagram"></i>
+                            <span class="number">25+</span>
+                            <span class="label">Progetti Completati</span>
+                        </div>
+                        <div class="stat-box fadeInUp delay-3">
+                            <i class="fas fa-smile"></i>
+                            <span class="number">18</span>
+                            <span class="label">Clienti Soddisfatti</span>
+                        </div>
+                        <div class="stat-box fadeInUp delay-4">
+                            <i class="fas fa-lightbulb"></i>
+                            <span class="number">100+</span>
+                            <span class="label">Soluzioni Creative</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>I Miei Servizi</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card fadeInUp">
+                    <i class="fas fa-laptop-code"></i>
+                    <h3>Sviluppo Siti Web</h3>
+                    <p>Siti web responsive, veloci e moderni che si adattano perfettamente a qualsiasi dispositivo e rappresentano al meglio la tua attività.</p>
+                    <div class="price">Da €500</div>
+                    <a href="#contact" class="btn btn-outline">Richiedi info</a>
+                </div>
+                
+                <div class="service-card fadeInUp delay-1">
+                    <i class="fas fa-shopping-cart"></i>
+                    <h3>E-commerce</h3>
+                    <p>Creazione di negozi online completi e sicuri per vendere i tuoi prodotti 24/7 con integrazioni di pagamento affidabili.</p>
+                    <div class="price">Da €900</div>
+                    <a href="#contact" class="btn btn-outline">Richiedi info</a>
+                </div>
+                
+                <div class="service-card fadeInUp delay-2">
+                    <i class="fas fa-search"></i>
+                    <h3>Ottimizzazione SEO</h3>
+                    <p>Miglioro la visibilità del tuo sito sui motori di ricerca per attirare più clienti interessati ai tuoi prodotti o servizi.</p>
+                    <div class="price">Da €300/mese</div>
+                    <a href="#contact" class="btn btn-outline">Richiedi info</a>
+                </div>
+                
+                <div class="service-card fadeInUp delay-3">
+                    <i class="fas fa-paint-brush"></i>
+                    <h3>Web Design</h3>
+                    <p>Design accattivanti e funzionali che migliorano l'esperienza utente e aumentano le conversioni sul tuo sito web.</p>
+                    <div class="price">Da €400</div>
+                    <a href="#contact" class="btn btn-outline">Richiedi info</a>
+                </div>
+                
+                <div class="service-card fadeInUp delay-4">
+                    <i class="fas fa-tools"></i>
+                    <h3>Manutenzione Web</h3>
+                    <p>Aggiornamenti regolari, backup, monitoraggio della sicurezza e ottimizzazioni per mantenere il tuo sito sempre al top.</p>
+                    <div class="price">Da €50/mese</div>
+                    <a href="#contact" class="btn btn-outline">Richiedi info</a>
+                </div>
+                
+                <div class="service-card fadeInUp">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <h3>Consulenza Digitale</h3>
+                    <p>Sessioni one-to-one per definire la tua strategia digitale, migliorare la presenza online e raggiungere i tuoi obiettivi.</p>
+                    <div class="price">€60/ora</div>
+                    <a href="#contact" class="btn btn-outline">Richiedi info</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Cosa Dicono i Miei Clienti</h2>
+            </div>
+            <div class="testimonials-container">
+                <div class="testimonial fadeInUp">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=388&q=80" alt="Cliente soddisfatto">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p>"Marco ha creato il sito web per la mia attività in modo professionale e con grande attenzione ai dettagli. È stato sempre disponibile per modifiche e suggerimenti. Consigliatissimo!"</p>
+                    <div class="name">Laura Bianchi</div>
+                    <div class="company">Fiorista, Milano</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contattami</h2>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info fadeInUp">
+                    <h3>Facciamo conoscenza</h3>
+                    <p>Sono disponibile per nuovi progetti e collaborazioni. Contattami per un preventivo gratuito o per una consulenza personalizzata.</p>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div class="contact-text">
+                            <h4>Dove mi trovo</h4>
+                            <p>Via Roma 123, Milano, Italia</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div class="contact-text">
+                            <h4>Telefono</h4>
+                            <p>+39 123 456 7890</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div class="contact-text">
+                            <h4>Email</h4>
+                            <p><a href="mailto:info@marcorossi.it">info@marcorossi.it</a></p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div class="contact-text">
+                            <h4>Orari</h4>
+                            <p>Lun-Ven: 9:00 - 18:00</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form fadeInUp delay-1">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" placeholder="Nome e Cognome" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" placeholder="Telefono">
+                        </div>
+                        <div class="form-group">
+                            <select required>
+                                <option value="" disabled selected>Servizio di interesse</option>
+                                <option value="sito-web">Sito Web</option>
+                                <option value="ecommerce">E-commerce</option>
+                                <option value="seo">Ottimizzazione SEO</option>
+                                <option value="design">Web Design</option>
+                                <option value="manutenzione">Manutenzione Web</option>
+                                <option value="consulenza">Consulenza</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="Descrivi il tuo progetto o richiesta" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Invia Richiesta</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>Marco Rossi</h3>
+                    <p>Professionista specializzato in sviluppo web e consulenza digitale. Offro soluzioni personalizzate per far crescere la tua presenza online.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Link Utili</h3>
+                    <ul class="footer-links">
+                        <li><a href="#hero"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#about"><i class="fas fa-chevron-right"></i> Chi Sono</a></li>
+                        <li><a href="#services"><i class="fas fa-chevron-right"></i> Servizi</a></li>
+                        <li><a href="#testimonials"><i class="fas fa-chevron-right"></i> Recensioni</a></li>
+                        <li><a href="#contact"><i class="fas fa-chevron-right"></i> Contatti</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>I Miei Servizi</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Sviluppo Siti Web</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> E-commerce</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Ottimizzazione SEO</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Web Design</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Manutenzione Web</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Consulenza Digitale</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Newsletter</h3>
+                    <p>Iscriviti per ricevere consigli e offerte esclusive direttamente nella tua email.</p>
+                    <div class="form-group">
+                        <input type="email" placeholder="La tua email">
+                    </div>
+                    <button class="btn">Iscriviti</button>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Marco Rossi. Tutti i diritti riservati. P.IVA: 12345678901</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navMenu = document.querySelector('nav ul');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('show');
+        });
+        
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    navMenu.classList.remove('show');
+                }
+            });
+        });
+        
+        // Form Submission
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Simple validation
+                let isValid = true;
+                const inputs = this.querySelectorAll('input, textarea, select');
+                
+                inputs.forEach(input => {
+                    if (input.hasAttribute('required') && !input.value.trim()) {
+                        isValid = false;
+                        input.style.border = '1px solid red';
+                    } else {
+                        input.style.border = '';
+                    }
+                });
+                
+                if (isValid) {
+                    alert('Grazie per la tua richiesta! Ti contatterò al più presto.');
+                    this.reset();
+                } else {
+                    alert('Per favore, compila tutti i campi obbligatori.');
+                }
+            });
+        }
+        
+        // Animation on Scroll
+        const animateOnScroll = () => {
+            const elements = document.querySelectorAll('.fadeInUp');
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.3;
+                
+                if (elementPosition < screenPosition) {
+                    element.style.opacity = 1;
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        };
+        
+        // Initialize animations
+        window.addEventListener('load', animateOnScroll);
+        window.addEventListener('scroll', animateOnScroll);
+        
+        // Set current year in footer
+        document.querySelector('.copyright p').innerHTML = `&copy; ${new Date().getFullYear()} Marco Rossi. Tutti i diritti riservati. P.IVA: 12345678901`;
+    </script>
+</body>
+</html>
