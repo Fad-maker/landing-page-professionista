@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Il Tuo Nome - Professionista in [Settore]</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Collegamento a Font Awesome per icone (opzionale) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Header / Hero Section -->
+  <header id="hero">
+    <div class="container">
+      <h1>Il Tuo Nome</h1>
+      <p>Professionista in [Tuo Settore]</p>
+      <a href="#contatti" class="cta-button">Richiedi un preventivo gratuito</a>
+    </div>
+  </header>
+
+  <!-- Sezione Chi Sono -->
+  <section id="chi-sono">
+    <div class="container">
+      <h2>Chi Sono</h2>
+      <div class="bio">
+        <img src="assets/foto-profilo.jpg" alt="Foto di [Il Tuo Nome]">
+        <div class="bio-text">
+          <p>Ciao! Sono [Il Tuo Nome], un professionista appassionato di [settore] con [numero] anni di esperienza.</p>
+          <p>Mi specializzo in [breve descrizione delle tue competenze]. Il mio obiettivo è [obiettivo professionale].</p>
+          <p>Con un approccio [descrivi il tuo approccio, es.: "pratico e personalizzato"], aiuto i clienti a [beneficio chiave].</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sezione Servizi -->
+  <section id="servizi">
+    <div class="container">
+      <h2>I Miei Servizi</h2>
+      <div class="servizi-grid">
+        <div class="servizio-card">
+          <i class="fas fa-lightbulb"></i>
+          <h3>Consulenza</h3>
+          <p>Sessioni one-to-one per analizzare le tue esigenze e trovare soluzioni su misura.</p>
+          <span class="prezzo">A partire da €X</span>
+        </div>
+        
+        <div class="servizio-card">
+          <i class="fas fa-cogs"></i>
+          <h3>Progettazione</h3>
+          <p>Realizzazione di [tipo di progetti] completi e funzionali.</p>
+          <span class="prezzo">A partire da €Y</span>
+        </div>
+        
+        <div class="servizio-card">
+          <i class="fas fa-chart-line"></i>
+          <h3>Ottimizzazione</h3>
+          <p>Miglioramento delle performance esistenti per ottenere risultati tangibili.</p>
+          <span class="prezzo">A partire da €Z</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sezione Contatti -->
+  <section id="contatti">
+    <div class="container">
+      <h2>Contattami</h2>
+      <div class="contatti-wrapper">
+        <div class="contatti-info">
+          <h3>Informazioni di contatto</h3>
+          <p><i class="fas fa-envelope"></i> email@esempio.com</p>
+          <p><i class="fas fa-phone"></i> +39 123 456 7890</p>
+          <p><i class="fas fa-map-marker-alt"></i> Città, Italia</p>
+          <p><i class="fab fa-whatsapp"></i> WhatsApp: +39 123 456 7890</p>
+        </div>
+        
+        <form action="https://formspree.io/f/your-id" method="POST">
+          <input type="text" name="nome" placeholder="Nome" required>
+          <input type="email" name="email" placeholder="Email" required>
+          <input type="tel" name="telefono" placeholder="Telefono">
+          <select name="servizio">
+            <option value="" disabled selected>Seleziona un servizio</option>
+            <option value="consulenza">Consulenza</option>
+            <option value="progettazione">Progettazione</option>
+            <option value="ottimizzazione">Ottimizzazione</option>
+          </select>
+          <textarea name="messaggio" rows="5" placeholder="Come posso aiutarti?" required></textarea>
+          <button type="submit">Invia Richiesta</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; <span id="anno"></span> [Il Tuo Nome]. Tutti i diritti riservati.</p>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-linkedin"></i></a>
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+/* RESET BASE */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  line-height: 1.6;
+  color: #333;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* HEADER/HERO */
+#hero {
+  background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('assets/hero-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  color: white;
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.cta-button {
+  display: inline-block;
+  background: #3498db;
+  color: white;
+  padding: 12px 30px;
+  margin-top: 20px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.cta-button:hover {
+  background: #2980b9;
+}
+
+/* SEZIONI */
+section {
+  padding: 80px 0;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 40px;
+  font-size: 2rem;
+  color: #2c3e50;
+}
+
+/* BIO */
+.bio {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.bio img {
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid #3498db;
+}
+
+/* SERVIZI */
+.servizi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.servizio-card {
+  background: white;
+  border-radius: 10px;
+  padding: 30px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  text-align: center;
+  transition: transform 0.3s;
+}
+
+.servizio-card:hover {
+  transform: translateY(-10px);
+}
+
+.servizio-card i {
+  font-size: 3rem;
+  color: #3498db;
+  margin-bottom: 20px;
+}
+
+.prezzo {
+  display: block;
+  font-weight: bold;
+  color: #e74c3c;
+  margin-top: 15px;
+}
+
+/* CONTATTI */
+.contatti-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 50px;
+}
+
+.contatti-info p {
+  margin: 15px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+form {
+  display: grid;
+  gap: 15px;
+}
+
+input, select, textarea {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  width: 100%;
+}
+
+button {
+  background: #3498db;
+  color: white;
+  border: none;
+  padding: 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+
+/* FOOTER */
+footer {
+  background: #2c3e50;
+  color: white;
+  padding: 30px 0;
+  text-align: center;
+}
+
+.social-links {
+  margin-top: 20px;
+}
+
+.social-links a {
+  color: white;
+  margin: 0 10px;
+  font-size: 1.5rem;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .bio {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .contatti-wrapper {
+    grid-template-columns: 1fr;
+  }
+}
+// Aggiorna automaticamente l'anno nel footer
+document.getElementById('anno').textContent = new Date().getFullYear();
+
+// Smooth scrolling per i link interni
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    document.querySelector(this.getAttribute('href')).scrollIntoView({
+      behavior: 'smooth'
+    });
+  });
+});
+
+// Gestione form
+const contactForm = document.querySelector('form');
+if(contactForm) {
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert('Grazie per la tua richiesta! Ti contatterò al più presto.');
+    contactForm.reset();
+  });
+}
